@@ -51,5 +51,6 @@
     "typescript": "^5.9.3",
     "vite": "^8.0.0"
   },
-  "main": "src/electron/main.cjs"
+  "main": "src/electron/main.cjs",
+  "license": "SEE LICENSE IN LICENSE"
 }

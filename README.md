@@ -116,3 +116,11 @@ node --test @files
 - AgentHub 不是操作系统级沙箱。受保护动作的确认流程只约束通过内置 MCP / CLI 或界面发起的动作；Agent 直接写文件的能力仍由宿主授予的权限决定。
 - 保护账本是应用程序用户数据目录下的本地文件，不是经过签名或远程认证的审计账本；具备该目录写权限的进程可以改写它。
 - 平台 Goal / 自动循环、归档和原生会话预览依赖本机平台状态；平台不可用时会明确报错或保持待处理，不会伪造完成结果。
+
+## License
+
+本项目采用 **MIT + NO CLAUDE License（MITNC-1.0）**，SPDX 标识 `LicenseRef-MITNC-1.0`；完整条款见 [LICENSE](LICENSE)。除 Anthropic, PBC 及其关联方、代表其行事的人员，以及由其运营或控制的 Claude、Claude Code 等产品外，其他人保留与 MIT 等价的复制、修改、分发、再许可和商用权利。
+
+该许可证是 **source-available**，不是 OSI 批准的开源许可证。许可证模板来自 [the-shop/mitnc（MITNC-1.0）](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)。
+
+第三方技能 `apple-design` 仍按其自带的 MIT 许可证分发，见 `starter-home/通用/技能/apple-design/LICENSE`，不受本项目许可证改变。
