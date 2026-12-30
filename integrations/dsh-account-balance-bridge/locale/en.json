@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AgentHub DSH balance bridge",
+    "description": "Writes the signed-in DSH account wallet balances to a local bridge file for AgentHub."
+  }
+}

@@ -1,0 +1,72 @@
+.project-gate {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 32px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(236, 245, 255, 0.22));
+}
+.project-gate-card {
+  width: min(640px, 100%);
+  padding: 32px 36px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 18px 60px rgba(31, 54, 92, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+}
+.project-gate-card h1 {
+  margin: 8px 0 14px;
+  color: var(--text);
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.project-gate-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.project-gate-copy .spin { flex: none; margin-top: 5px; }
+.project-gate-error { color: var(--error); }
+.project-gate-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 24px;
+}
+.project-gate-stats div {
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.48);
+}
+.project-gate-stats dt { color: var(--text-secondary); font-size: 11px; line-height: 16px; }
+.project-gate-stats dd { overflow: hidden; margin: 3px 0 0; color: var(--text); font-size: 15px; line-height: 22px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.project-gate-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 640px) {
+  .project-gate { padding: 16px; }
+  .project-gate-card { padding: 24px 20px; }
+  .project-gate-card h1 { font-size: 24px; }
+  .project-gate-stats { grid-template-columns: 1fr; }
+}
+.project-gate-location {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+  word-break: break-all;
+}
+.project-gate-location code {
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+}

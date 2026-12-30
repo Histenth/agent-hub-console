@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AgentHub DSH 余额桥接",
+    "description": "把 DSH 已登录账户的充值/赠金余额写入本机桥接文件，供 AgentHub 显示。"
+  }
+}

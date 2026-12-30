@@ -1,0 +1,23 @@
+'use strict'
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+
+test('manual delivery is wired from the task panel through the preload bridge to the ledger', () => {
+  const root = path.resolve(__dirname, '..')
+  const shared = fs.readFileSync(path.join(root, 'src/shared/desktop.ts'), 'utf8')
+  const preload = fs.readFileSync(path.join(root, 'src/electron/preload.cjs'), 'utf8')
+  const main = fs.readFileSync(path.join(root, 'src/electron/main.cjs'), 'utf8')
+  const panel = fs.readFileSync(path.join(root, 'src/desktop/src/components/MvpTaskPanel.tsx'), 'utf8')
+  assert.match(shared, /manualDeliverOrchestration\(orderId: string, description: string, artifacts\?: string\[\], version\?: number\)/)
+  assert.match(preload, /manualDeliverOrchestration: .*ipcRenderer\.invoke\('desktop:manual-deliver-orchestration'/)
+  assert.match(main, /ipcMain\.handle\('desktop:manual-deliver-orchestration'/)
+  assert.match(main, /dispatchLedger\.manualDelivery\(projectRoot, String\(orderId \|\| ''\), \{/)
+  assert.match(main, /expectedVersion/)
+  assert.match(panel, /bridge\.manualDeliverOrchestration\(orderId, description, artifacts, version\)/)
+  assert.match(panel, /记录人工投递/)
+  assert.match(panel, /人工投递不会调用任何平台/)
+  assert.match(panel, /manualDeliver\(order.id, current.version\)/)
+  assert.match(panel, /window\.confirm\('确认把这次人工投递登记到版本 v/)
+})

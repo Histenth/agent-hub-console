@@ -1,0 +1,31 @@
+'use strict'
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const { readActiveProject, writeActiveProject, clearActiveProject } = require('../src/electron/active-project.cjs')
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'agenthub-active-project-'))
+test.after(() => fs.rmSync(root, { recursive: true, force: true }))
+test('persists the selected project in local runtime state', () => {
+  const file = path.join(root, 'active-project.json')
+  assert.equal(readActiveProject(file), null)
+  const project = { id: 'project-a', root: path.join(root, 'project-a') }
+  writeActiveProject(file, project)
+  const saved = readActiveProject(file)
+  assert.equal(saved.projectId, 'project-a')
+  assert.equal(saved.root, project.root)
+  assert.ok(saved.updatedAt)
+})
+test('ignores an invalid selection file', () => {
+  const file = path.join(root, 'bad.json')
+  fs.writeFileSync(file, '{broken')
+  assert.equal(readActiveProject(file), null)
+})
+test('clears the remembered project when the last project is removed', () => {
+  const file = path.join(root, 'clear-active.json')
+  writeActiveProject(file, { id: 'only-project', root: path.join(root, 'only-project') })
+  assert.equal(clearActiveProject(file), true)
+  assert.equal(readActiveProject(file), null)
+  assert.equal(clearActiveProject(file), true)
+})

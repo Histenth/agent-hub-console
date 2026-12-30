@@ -1,0 +1,55 @@
+{
+  "name": "agent-hub-console",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone multi-agent control console for DSH, Codex, WorkBuddy and future ACP agents.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Histenth/agent-hub-console.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c cyan,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "tsx src/server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke.mjs",
+    "desktop:build": "vite build --config vite.desktop.config.ts",
+    "desktop:start": "npm run desktop:build && electron .",
+    "desktop:open": "electron .",
+    "electron:install": "node node_modules/electron/install.js",
+    "desktop:launch": "npm run desktop:build && node scripts/launch-desktop.mjs",
+    "archive:platforms": "tsx scripts/archive-platform-sessions.mts",
+    "cleanup:test-temp": "node scripts/cleanup-test-temp.mjs",
+    "cleanup:test-temp:apply": "node scripts/cleanup-test-temp.mjs --apply",
+    "desktop:launch:public": "npm run desktop:build && node scripts/launch-public.mjs",
+    "release:check": "node scripts/release-home-check.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "koffi": "^3.5.1",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zstddec": "^0.3.4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "electron": "^44.7.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0"
+  },
+  "main": "src/electron/main.cjs"
+}

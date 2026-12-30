@@ -1,0 +1,5 @@
+# AgentHub main-agent ACP overlay: use the signed-in DSH desktop account route.
+- id: acp
+  config:
+    provider: deepseek-account
+    model: deepseek-flash

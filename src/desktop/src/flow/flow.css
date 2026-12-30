@@ -1,0 +1,211 @@
+/* Preview-only refinements on top of the original AgentHub glass layer. */
+.flow-preview {--muted:#626b7c;--ink-blue:#0065c7;--warn:#a85c08;--hair:#263f6518}
+.flow-preview .topbar{padding-right:20px}
+.flow-demo{position:absolute;z-index:55;left:228px;top:11px;color:#53647b;background:#ffffff70;border:1px solid #ffffffa6;padding:0 10px;border-radius:16px;font-size:12px}
+.flow-preview h3,.flow-dialog h3{font-size:15px;font-weight:600;line-height:23px;display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;gap:10px}
+.flow-preview p,.flow-dialog p{margin:0;overflow-wrap:anywhere}
+.flow-preview button,.flow-dialog button{transition:background-color .15s}
+.flow-preview button:disabled,.flow-dialog button:disabled{opacity:.5}
+.flow-preview .task-head{display:block;padding:16px 19px 12px}
+.flow-preview .task-switch-btn{justify-content:space-between}
+.flow-preview .task-switch-title{font-size:19px;line-height:28px;letter-spacing:-.02em}
+.flow-preview .task-status-row{padding:0;margin-top:9px;justify-content:space-between}
+.flow-state{font-size:12px;background:#ffffffab;border-radius:15px;display:flex;align-items:center;gap:7px;padding:1px 10px;color:#31405b}
+.flow-state:before{content:"";width:6px;height:6px;background:var(--primary);border-radius:50%}
+.flow-preview small,.flow-dialog small,.flow-preview .minor{color:var(--muted,#626b7c);font-size:12px;line-height:18px;font-weight:400;display:block}
+.flow-preview .side-scroll{padding:17px 19px 12px}
+.flow-section+.flow-section{border-top:1px solid var(--hair);padding-top:15px;margin-top:15px}
+.flow-link,.flow-attention{font-weight:500;display:inline-flex;align-items:center;gap:3px;color:var(--ink-blue,#0065c7);font-size:13px}
+.flow-link:hover,.flow-attention:hover{text-decoration:underline}
+.flow-agent,.flow-entry,.wallet-row,.flow-source,.flow-option,.flow-plan button,.flow-file,.flow-footer,.flow-line{display:flex;align-items:center;gap:9px;text-align:left}
+.flow-agent,.flow-source,.wallet-row,.flow-entry,.flow-option,.flow-plan button,.flow-file{width:100%;min-width:0;justify-content:space-between;font-size:13px}
+.flow-agent,.flow-source{border-radius:15px;background:#ffffff69;border:1px solid #ffffffbd;padding:8px 11px;font-weight:600;margin-top:6px}
+.flow-source{cursor:grab;padding-block:13px}
+.flow-agent:hover,.wallet-row:hover,.flow-entry:hover,.flow-source:hover,.flow-option:hover,.flow-file:hover,.flow-plan button:hover{background:#fff9}
+.flow-agent div,.flow-entry b,.flow-file,.flow-plan button div,.flow-exec h3 span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flow-agent small{overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.flow-status{font-size:12px;white-space:nowrap;font-weight:500;color:var(--muted)}
+.flow-status.running,.flow-status.draft,.flow-status.review{color:var(--ink-blue)}
+.flow-status.done{color:#08753e}
+.flow-steps{display:flex;flex-direction:column;margin:8px 0 0 10px}
+.flow-steps>div,.flow-progress>div{display:flex;align-items:center;gap:9px;font-size:13px;line-height:26px}
+.flow-steps svg,.flow-progress svg{color:#a0abbe;flex:none}
+.flow-steps .lucide-circle-check,.flow-progress .current svg,.flow-progress .passed svg{color:var(--primary)}
+.flow-entry{justify-content:flex-start;padding:4px;border-radius:9px;gap:8px;font-size:12px}
+.flow-entry span{font-weight:500}
+.flow-entry time,.flow-entry b{color:var(--muted,#626b7c);font-weight:400}
+.flow-entry b{margin-left:auto}
+.wallet-list{padding:14px 18px 15px;background:#ffffff48;border-top:1px solid #ffffffb5}
+.wallet-list h3{margin-bottom:6px}
+.wallet-row{border-radius:9px;padding:5px 0;font-variant-numeric:tabular-nums;gap:5px}
+.wallet-row span{margin-right:auto;color:var(--text);font-weight:500}
+.wallet-row b{font-size:12px;font-weight:500}.wallet-row svg:last-child{color:#7a8496}
+.flow-preview .pane-card{container-type:inline-size}
+.flow-preview .pane-head{flex-basis:46px;height:46px;padding:0 12px 0 16px}
+.flow-preview .pane-head-main{gap:9px}
+.flow-preview .pane-title{font-size:14px}
+.flow-balance{font-size:12px;padding:4px 7px;border-radius:11px;white-space:nowrap}
+.flow-balance:hover{background:#fff9}
+.flow-balance.low,.flow-balance.zero{background:#ff9f0a15}
+.flow-balance,.wallet-row,.flow-footer .flow-link:has(.lucide-hand){color:#566277}
+.flow-preview :is(.warn,.low,.flow-attention){color:var(--warn)}
+.flow-preview .zero{color:#b23423}
+.flow-preview .pane-card.is-connected .pane-body{background:#fff;cursor:default}
+.flow-thread,.flow-exec,.flow-away{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:auto}
+.flow-feed{flex:1;overflow:auto;padding:clamp(18px,4.8cqw,32px);min-height:0;scrollbar-width:thin;user-select:text}
+.flow-bubble{width:fit-content;max-width:87%;background:#edf4ff;color:#1f314b;padding:12px 16px;border-radius:19px 19px 6px 19px;margin:0 0 24px auto;line-height:1.75}
+.flow-response{font-size:15px;line-height:1.8}.flow-response p{margin-top:6px}
+.flow-preview b{font-weight:600}
+.flow-plan{margin-top:22px;background:#f7f9fd;border:1px solid #243f680d;border-radius:18px;padding:14px 18px 5px;margin-bottom:15px}
+.flow-plan button{padding:12px 0;border-top:1px solid var(--hair);font-weight:500;font-size:14px}
+.flow-plan small{margin-top:3px}.flow-plan button div{flex:1}
+.flow-plan button svg,.flow-file svg:last-child,.flow-option svg{color:#8d99ac;flex:none}
+.flow-compose{margin:0 20px 21px;display:flex;align-items:flex-end;gap:10px;padding:13px 14px 13px 18px;background:#f5f7fb;border-radius:22px;border:1px solid var(--hair)}
+.flow-compose textarea{border:0;outline:0;background:none;padding:0;resize:none;flex:1;min-width:0;line-height:22px}
+.flow-compose:focus-within{border-color:var(--primary)}
+.flow-compose button{background:var(--primary);border-radius:50%;height:32px;width:32px;display:grid;place-items:center;color:white}
+.flow-alert{margin:0 20px 10px;color:var(--warn);text-align:left;font-size:13px}
+.flow-exec{padding:18px 21px 12px}
+.flow-exec h3{font-size:16px;line-height:24px}
+.flow-progress{flex:1;min-height:44px;overflow:auto;scrollbar-width:thin}
+.flow-progress>div{font-size:14px;line-height:24px;margin:7px 0}
+.flow-progress .passed{color:#6a7486}
+.flow-footer{padding:10px 0 2px;border-top:1px solid var(--hair);margin-top:9px;min-height:40px;flex-wrap:wrap;gap:13px}
+.flow-footer i{flex:1}
+.flow-file{justify-content:start;background:#f4f7fc;border-radius:14px;min-height:46px;padding:10px 13px}
+.flow-file svg:first-child{color:var(--primary)}.flow-file svg:last-child{margin-left:auto}
+.flow-away,.flow-welcome{padding:24px;align-items:center;justify-content:center;gap:10px;text-align:center}
+.flow-welcome{padding-top:20%}
+.flow-away h3{margin:0}.flow-line{flex-wrap:wrap;justify-content:center}
+.flow-preview .add-worker-button{padding:8px 17px;gap:10px}
+.flow-preview .add-worker-plus{width:30px;height:30px;flex:0 0 30px}
+.flow-preview .add-worker-copy small{display:none}
+.flow-dialog,.flow-dialog label{display:flex;flex-direction:column;gap:12px}
+.flow-dialog label{gap:6px;font-weight:500}
+.flow-dialog input:not([type=checkbox]),.flow-dialog textarea{width:100%;border:1px solid var(--border);background:var(--glass-strong);padding:10px 13px;resize:vertical;border-radius:14px}
+.flow-dialog pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere;background:#ffffff85;padding:14px;border-radius:15px;overflow:auto;max-height:36vh;margin:0}
+.flow-dialog label.flow-check{flex-direction:row;align-items:center;font-weight:400;font-size:13px}
+.flow-dialog progress{width:100%;height:8px;accent-color:var(--primary)}
+.flow-dialog .risk,.flow-dialog [role=alert]{color:#915006;background:#fff4e4;border-radius:14px;padding:10px 13px}
+.flow-option{font-size:14px;padding:12px;background:#ffffff85;border-radius:14px}
+.flow-option:hover{background:white}
+.flow-toast{position:fixed;z-index:80;bottom:17px;left:50%;transform:translateX(-50%);border-radius:20px;background:#172133ed;color:white;pointer-events:none;padding:7px 17px;font-size:13px}
+@container(max-width:380px){.flow-preview .pane-head .role-chip{display:none}.flow-exec{padding-inline:14px}.flow-footer{gap:5px}.flow-preview .pane-head{padding-inline:9px}.flow-balance{font-size:11px;padding:2px 4px}}
+@container(max-width:254px){.flow-preview .pane-title{display:none}}
+@media(max-height:780px){.flow-preview .task-head{padding-block:10px 8px}.flow-preview .side-scroll{padding-block:10px}.flow-section+.flow-section{padding-top:9px;margin-top:10px}.flow-preview h3{margin-bottom:6px}.flow-steps>div{line-height:22px}.flow-agent{padding-block:5px}.wallet-list{padding-block:9px}.wallet-row{padding-block:3px}.flow-progress>div{margin-block:2px}.flow-exec{padding-block:12px 7px}.flow-footer{margin-top:5px;padding-top:5px}.flow-feed{padding:19px}.flow-plan{margin-top:15px}}
+@media(max-width:1100px){.flow-preview .side-panel{width:250px;flex-basis:250px}.flow-preview .side-scroll,.wallet-list{padding-inline:12px}.flow-preview .topbar{padding-inline:12px}.flow-demo{left:211px}}
+@media(max-width:960px){.flow-preview .topbar-brand-sub{display:none}.flow-demo{left:136px}}
+@media(max-width:620px){.flow-preview .topbar-brand-copy,.flow-preview .topbar-actions button:first-child{display:none}.flow-demo{left:45px}.flow-preview .topbar{gap:0;padding-inline:8px}.flow-preview .topbar-actions{gap:0}.flow-preview .btn-sm{padding-inline:8px}.modal-foot{flex-wrap:wrap}}
+/* The existing 24 px resize grip sits 8 px from both edges. */
+.flow-preview .flow-footer{padding-right:19px}
+.flow-preview .flow-compose{margin:0 24px 24px 20px}
+.flow-preview .flow-away{padding-bottom:32px}
+.flow-preview .pane-resize--corner{z-index:2}
+.flow-preview .flow-exec h3>span:first-child{flex:1}
+.flow-preview .flow-status,.flow-preview .flow-footer button{flex-shrink:0}
+.flow-preview .flow-bubble,.flow-preview .flow-progress{white-space:pre-wrap;overflow-wrap:anywhere}
+.flow-preview .flow-entry span{flex:none}
+@container(max-width:330px){.flow-footer .flow-link svg,.flow-attention svg:last-child{display:none}.flow-footer button{font-size:12px}.flow-footer .btn{padding-inline:7px}}
+@media(max-height:590px){.flow-preview .side-panel{overflow-y:auto}.flow-preview .side-scroll{min-height:165px;flex:none}.flow-preview .wallet-list{margin-top:auto}}
+
+/* Keep account balances accessible and long labels inside their panes. */
+.flow-preview .wallet-list{flex:none;max-height:38%;overflow:auto;scrollbar-width:thin}
+.flow-preview .wallet-row span,.flow-source .platform-badge,.flow-agent>span:first-child,.flow-entry span{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0
+}
+.flow-preview .wallet-row b,.flow-source>span:last-child,.flow-preview .flow-entry time{flex:none}
+.flow-preview .flow-entry span{max-width:36%}
+.flow-preview .flow-fold{display:none}
+.flow-preview .flow-source{justify-content:flex-start}
+.flow-preview .flow-source>span:last-child{margin-left:auto;font-weight:400;color:var(--muted)}
+.flow-source .platform-badge{display:block}
+.flow-preview .flow-feed,.flow-preview .flow-progress,.flow-dialog pre{user-select:text}
+.modal-backdrop:has(.flow-dialog){grid-template-columns:minmax(0,1fr)}
+.modal-card:has(.flow-dialog){min-width:0;overflow:auto;scrollbar-width:thin;overflow-wrap:anywhere}
+.flow-dialog .flow-option{overflow-wrap:anywhere}
+.flow-dialog h3{flex-wrap:wrap}
+.flow-dialog progress{border:0;display:block;border-radius:6px;overflow:hidden}
+.flow-dialog progress::-webkit-progress-bar{background:#dae2ec}
+.flow-dialog progress::-webkit-progress-value{background:var(--primary)}
+.flow-dialog:has(.risk) progress::-webkit-progress-value{background:#c97917}
+.flow-preview .flow-agent:focus-visible,.flow-preview button:focus-visible,.flow-dialog button:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.flow-preview .flow-status.warn{color:var(--warn)}
+@media(min-width:961px) and (max-height:780px){
+  .flow-preview .flow-steps{flex-direction:row;gap:10px;margin-left:0;flex-wrap:wrap}
+  .flow-preview .flow-steps>div{gap:4px;line-height:19px;font-size:12px}
+  .flow-preview .flow-steps svg{width:12px}
+  .flow-preview .flow-entry{line-height:17px;padding-block:3px}
+  .flow-preview .flow-agent{padding-block:4px;margin-top:4px}
+  .flow-preview .flow-section+.flow-section{margin-top:8px;padding-top:7px}
+}
+/* Inline previews stack the same pane bodies. Desktop dimensions stay saved. */
+@media(max-width:960px){
+  .flow-preview .canvas-viewport{overflow-y:auto;touch-action:pan-y;scrollbar-width:thin;cursor:auto}
+  .flow-preview .canvas-world{
+    position:relative;display:flex;flex-direction:column;gap:12px;
+    width:100%!important;height:auto!important;transform:none!important;padding:12px
+  }
+  .flow-preview .canvas-world :is(.pane-card,.add-worker){
+    position:relative;left:auto!important;top:auto!important;width:100%!important;flex:none
+  }
+  .flow-preview .pane-card--main{height:clamp(340px,54vh,495px)!important}
+  .flow-preview .pane-card--main:not(.is-connected){height:245px!important}
+  .flow-preview .pane-card--worker{height:255px!important}
+  .flow-preview .pane-head{cursor:auto}
+  .flow-preview .pane-resize,.flow-preview .canvas-hint{display:none}
+  .flow-preview .flow-footer{padding-right:0}
+  .flow-preview .flow-compose{margin:0 14px 15px;padding:10px 12px}
+  .flow-preview .flow-compose textarea{height:34px;line-height:30px}
+  .flow-preview .flow-bubble{padding:10px 14px;margin-bottom:14px;max-width:94%;line-height:1.6}
+  .flow-preview .flow-response{font-size:14px;line-height:1.65}
+  .flow-preview .flow-feed{padding:16px 18px}
+  .flow-preview .flow-plan{margin:15px 0 0;padding:10px 14px 2px}
+  .flow-preview .flow-plan h3{margin-bottom:6px}
+  .flow-preview .flow-plan button{padding:8px 0}
+  .flow-preview .flow-progress>div{margin:3px 0}
+  .flow-preview .flow-exec{padding-block:12px}
+  .flow-preview .add-worker{padding:0;height:52px!important}
+  .flow-preview .flow-welcome{padding-top:12%}
+}
+@media(max-width:695px){
+  .flow-preview .app-body{flex-direction:column}
+  .flow-preview .side-panel{width:auto;flex:0 0 auto;margin:9px 10px 0;border-radius:22px;max-height:72vh}
+  .flow-preview .side-panel:not(.flow-open) :is(.side-scroll,.side-tabs),.flow-preview .eyebrow{display:none}
+  .flow-preview .side-panel.flow-open .side-scroll{flex:auto;min-height:72px}
+  .flow-preview .side-panel.flow-open .wallet-list{display:none}
+  .flow-preview .task-head{padding:9px 15px;display:flex;align-items:center;justify-content:space-between}
+  .flow-preview .task-switch-title{font-size:16px;line-height:26px}
+  .flow-preview .task-switch-btn{width:auto;flex:1}
+  .flow-preview .task-status-row{margin:0;gap:12px;flex:none}
+  .flow-preview .flow-fold{display:inline-flex}
+  .flow-preview .flow-state,.flow-preview .wallet-list h3,.flow-preview .wallet-row>svg:last-child{display:none}
+  .flow-preview .wallet-list{padding:6px 14px 9px;max-height:94px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+  .flow-preview .wallet-row{padding:3px 0;line-height:20px;font-size:12px}
+  .flow-preview .wallet-row b{font-size:11px}
+  .flow-preview .canvas-world{padding:10px;gap:10px}
+  .flow-preview .pane-card{border-radius:22px}
+  .flow-preview .pane-card--main{height:clamp(355px,48vh,450px)!important}
+  .flow-preview .pane-card--worker{height:235px!important}
+  .flow-toast{max-width:90%;width:max-content;text-align:center}
+  .modal-backdrop:has(.flow-dialog){padding:12px}
+  .modal-card:has(.flow-dialog){padding:19px;border-radius:24px;max-height:94dvh}
+  .modal-card:has(.flow-dialog) .modal-head h2{font-size:19px}
+}
+@media(max-width:455px){
+  .flow-preview .wallet-list{gap:0 10px;padding:6px 12px;max-height:115px}
+  .flow-preview .wallet-row{display:grid;grid-template-columns:1fr auto;gap:0;line-height:17px}
+  .flow-preview .wallet-row b{grid-column:1/-1}
+  .flow-preview .task-status-row button:last-child{display:none}
+  .flow-preview .side-panel.flow-open .task-status-row button:last-child{display:block}
+  .flow-preview .topbar-actions{gap:2px}
+  .flow-preview .topbar-actions .btn{padding:0 9px}
+  .flow-preview .pane-head-actions{gap:0}
+  .flow-preview .flow-plan{padding-inline:11px}
+  .flow-preview .flow-plan button{font-size:13px}
+  .flow-preview .flow-plan button svg{display:none}
+  .flow-preview .flow-exec h3{font-size:15px}
+}
+@media(max-width:355px){
+  .flow-preview .topbar-actions svg,.flow-preview .wallet-row svg{display:none}
+  .flow-preview .flow-feed{padding-inline:12px}
+}
